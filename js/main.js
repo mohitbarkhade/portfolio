@@ -20,20 +20,19 @@
   ];
 
   var GROUPS = [
-    { cat: 'test',  title: 'Testing & QA',               blurb: 'Planning, designing and running tests that catch problems early.', items: ['Test automation', 'UI automation', 'API testing', 'End-to-end testing', 'Functional & system testing', 'Regression testing', 'Integration testing', 'Performance testing', 'Cross-browser testing', 'Test case design', 'Release validation', 'Root-cause analysis'] },
-    { cat: 'test',  title: 'Automation frameworks',      blurb: 'Frameworks and tools I use to build reliable automated suites.', items: ['Playwright', 'Selenium WebDriver', 'TestNG', 'Cucumber (BDD)', 'Data-driven (DDT)', 'Page Object Model', 'AutoIT', 'Postman'] },
-    { cat: 'dev',   title: 'Languages & scripting',      blurb: 'Languages I write tests, scripts and small tools in.', items: ['Java', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'Bash / Shell scripting', 'JSON', 'YAML'] },
-    { cat: 'dev',   title: 'APIs & integration',         blurb: 'Testing how services talk to each other.', items: ['REST APIs', 'cURL', 'JSON payloads', 'Webhooks', 'Cron jobs', 'RabbitMQ / AMQP', 'Redis', 'MQTT (Mosquitto)'] },
-    { cat: 'dev',   title: 'Databases',                  blurb: 'Querying and validating the data behind every flow.', items: ['SQL', 'PostgreSQL', 'MySQL', 'PL/SQL', 'PostgREST', 'DBeaver'] },
-    { cat: 'infra', title: 'DevOps & servers',           blurb: 'Setting up, running and fixing the environments tests depend on.', items: ['Docker', 'Docker Compose', 'Podman', 'Ansible', 'V4 server installation (manual & Ansible)', 'Jenkins CI/CD', 'Git / GitHub / GitLab', 'Container logs & diagnostics'] },
-    { cat: 'infra', title: 'OS & remote access',         blurb: 'Comfortable across operating systems and remote machines.', items: ['Ubuntu / Linux', 'Windows', 'macOS', 'Terminal', 'CMD', 'PowerShell', 'PuTTY / SSH', 'Virtual machines', 'Remote Desktop'] },
-    { cat: 'work',  title: 'Robotics & warehouse domain', blurb: 'Knowing how a robotic sortation system should behave.', items: ['Robotic sortation', 'ECS / CBS validation', 'Robot load & unload events', 'Bin & chute state transitions', 'Refeed, reroute & rejection flows', 'Post-activation testing', 'AS400'] },
-    { cat: 'work',  title: 'Tools & ways of working',    blurb: 'How I plan, track and share work with the team.', items: ['JIRA', 'ServiceNow', 'SDLC & STLC', 'Agile / Scrum', 'Code review', 'Documentation', 'Knowledge transfer', 'Status reporting'] }
+    { cat: 'test',  title: 'Testing & QA',               blurb: 'Comprehensive testing methodology and best practices.', items: ['API testing', 'UI automation', 'End-to-end testing', 'Functional testing', 'System testing', 'Regression testing', 'Integration testing', 'Performance testing', 'Cross-browser testing', 'Test case design', 'Negative testing', 'Test data generation', 'Release validation', 'Root-cause analysis'] },
+    { cat: 'test',  title: 'Test Automation Frameworks',  blurb: 'Tools and frameworks for building reliable automated test suites.', items: ['Selenium WebDriver', 'Playwright', 'TestNG', 'Cucumber (BDD)', 'Data-Driven Testing (DDT)', 'Page Object Model', 'Postman', 'cURL', 'BDD / Gherkin'] },
+    { cat: 'dev',   title: 'Programming & Scripting',     blurb: 'Languages for tests, scripts and automation.', items: ['Java', 'JavaScript', 'TypeScript', 'Python', 'Bash / Shell scripting', 'HTML', 'CSS', 'JSON', 'YAML'] },
+    { cat: 'dev',   title: 'APIs & Backend Integration',  blurb: 'Testing how services communicate and integrate.', items: ['REST APIs', 'HTTP methods & status codes', 'JSON payloads & validation', 'Request headers & authentication', 'Webhooks', 'OAuth configuration', 'RabbitMQ / AMQP', 'Redis', 'MQTT', 'PostgREST', 'Cron jobs', 'Event-driven testing'] },
+    { cat: 'dev',   title: 'Databases & Data',            blurb: 'Querying and validating the data behind systems.', items: ['SQL', 'PostgreSQL', 'MySQL', 'PL/SQL', 'DBeaver', 'Database testing', 'Query optimization', 'Data validation & integrity'] },
+    { cat: 'infra', title: 'DevOps & Infrastructure',    blurb: 'Setting up and managing test environments and CI/CD.', items: ['Docker', 'Docker Compose', 'Podman', 'Container orchestration', 'Jenkins CI/CD', 'Git / GitHub / GitLab', 'Ansible', 'Server installation & configuration', 'Container diagnostics & logs'] },
+    { cat: 'infra', title: 'OS & System Administration',  blurb: 'Working across operating systems and remote systems.', items: ['Ubuntu / Linux', 'Windows', 'macOS', 'Terminal / CLI', 'SSH', 'File permissions & ownership', 'Environment variables', 'Process management', 'Networking & VPN (WireGuard)', 'Service troubleshooting'] },
+    { cat: 'infra', title: 'Platforms & Tools',           blurb: 'Tools I use for collaboration, tracking and development.', items: ['JIRA', 'ServiceNow', 'GitHub / GitLab', 'Postman', 'DBeaver', 'VS Code', 'Slack', 'Google Workspace'] },
+    { cat: 'work',  title: 'Professional & Methods',      blurb: 'How I work: processes, communication and collaboration.', items: ['SDLC & STLC', 'Agile / Scrum', 'Code review', 'Technical documentation', 'Knowledge transfer', 'Status reporting', 'Defect analysis', 'Team collaboration'] }
   ];
 
   var current = 'all';
-  var ON  = 'min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #0E0F0C;background:#0E0F0C;color:#C8F169;font-family:Manrope,sans-serif;font-size:15px;font-weight:700;cursor:pointer';
-  var OFF = 'min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #0E0F0C;background:transparent;color:#0E0F0C;font-family:Manrope,sans-serif;font-size:15px;font-weight:600;cursor:pointer';
+  var firstRender = true;
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -41,38 +40,43 @@
     });
   }
 
-  function renderSkills() {
+  function buildFilters() {
     var f = document.getElementById('skill-filters');
     if (!f) return;
-    f.innerHTML = '';
     CATS.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'mb-chip';
+      b.className = 'chip';
+      b.dataset.cat = c.id;
       b.textContent = c.label;
       b.setAttribute('aria-pressed', c.id === current ? 'true' : 'false');
-      b.style.cssText = c.id === current ? ON : OFF;
-      b.onclick = function () { current = c.id; renderSkills(); };
+      b.addEventListener('click', function () {
+        current = c.id;
+        Array.prototype.forEach.call(f.children, function (el) {
+          el.setAttribute('aria-pressed', el.dataset.cat === current ? 'true' : 'false');
+        });
+        renderSkills();
+      });
       f.appendChild(b);
     });
+  }
 
+  function renderSkills() {
     var g = document.getElementById('skill-groups');
+    if (!g) return;
+    var animate = !firstRender;   // no re-entrance flash on page load; subtle on filter change
     g.innerHTML = GROUPS
-      .map(function (x, i) { return Object.assign({ num: String(i + 1).padStart(2, '0') }, x); })
       .filter(function (x) { return current === 'all' || x.cat === current; })
-      .map(function (x) {
-        return '<article style="background:#FFFFFF;border:2px solid #0E0F0C;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">' +
-          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:12px;font-weight:600;background:#C8F169;border:2px solid #0E0F0C;border-radius:999px;padding:4px 12px">' + x.num + '</span>' +
-          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:12px;color:#555950">' + x.items.length + ' skills</span></div>' +
-          '<h3 style="margin:0;font-family:Syne,sans-serif;font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-0.01em">' + esc(x.title) + '</h3>' +
-          '<p style="margin:0;font-size:15px;line-height:1.55;color:#44473F">' + esc(x.blurb) + '</p>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
-          x.items.map(function (k) {
-            return '<span style="border:1.5px solid #0E0F0C;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;background:#F2F1EC">' + esc(k) + '</span>';
-          }).join('') +
-          '</div></article>';
+      .map(function (x, i) {
+        return '<article class="skill-card"' + (animate ? ' style="animation-delay:' + (i * 50) + 'ms"' : ' style="animation:none"') + '>' +
+          '<span class="skill-count">' + x.items.length + ' skills</span>' +
+          '<h3>' + esc(x.title) + '</h3>' +
+          '<p>' + esc(x.blurb) + '</p>' +
+          '<ul class="tags">' +
+          x.items.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') +
+          '</ul></article>';
       }).join('');
+    firstRender = false;
   }
 
   /* -------------------------------------------------------
@@ -80,7 +84,7 @@
         currently in view.
      ------------------------------------------------------- */
   function initScrollSpy() {
-    var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link[href^="#"]'));
     var map = {};
     var sections = [];
     links.forEach(function (link) {
@@ -90,17 +94,30 @@
     });
     if (!('IntersectionObserver' in window) || !sections.length) return;
 
+    function setActive(id) {
+      links.forEach(function (l) {
+        var on = map[id] === l;
+        l.classList.toggle('is-active', on);
+        if (on) l.setAttribute('aria-current', 'location');
+        else l.removeAttribute('aria-current');
+      });
+    }
+
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          links.forEach(function (l) { l.classList.remove('is-active'); });
-          var active = map[entry.target.id];
-          if (active) active.classList.add('is-active');
-        }
+        if (entry.isIntersecting) setActive(entry.target.id);
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 
     sections.forEach(function (s) { observer.observe(s); });
+
+    // Clear the highlight when back in the hero
+    var hero = document.getElementById('hero-title');
+    if (hero) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) setActive(null);
+      }, { threshold: 0.3 }).observe(hero);
+    }
   }
 
   /* -------------------------------------------------------
@@ -109,39 +126,69 @@
   function initBackToTop() {
     var btn = document.getElementById('mb-top');
     if (!btn) return;
-    function onScroll() {
-      if (window.pageYOffset > 600) btn.classList.add('is-visible');
-      else btn.classList.remove('is-visible');
+    var ticking = false;
+    function update() {
+      btn.classList.toggle('is-visible', window.pageYOffset > 600);
+      ticking = false;
     }
     btn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
   }
 
   /* -------------------------------------------------------
-     4) Contact form — opens the visitor's mail client with a
-        pre-filled message. No server required, works on any
-        static host.
+     4) Contact form — validates, then opens the visitor's mail
+        client with a pre-filled message. No server required,
+        works on any static host.
      ------------------------------------------------------- */
   function initContactForm() {
     var form = document.getElementById('contact-form');
     if (!form) return;
     var note = document.getElementById('form-note');
     var TO = form.getAttribute('data-to') || '';
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    var fields = {
+      name:    { el: form.elements.name,    err: document.getElementById('cf-name-err'),    check: function (v) { return v ? '' : 'Tell me your name so I know who to reply to.'; } },
+      email:   { el: form.elements.email,   err: document.getElementById('cf-email-err'),   check: function (v) { return !v ? 'Add your email so I can reply.' : (EMAIL_RE.test(v) ? '' : 'That email looks incomplete — try name@company.com.'); } },
+      message: { el: form.elements.message, err: document.getElementById('cf-message-err'), check: function (v) { return v ? '' : 'Write a line or two about what you have in mind.'; } }
+    };
+
+    function validate(key) {
+      var f = fields[key];
+      var msg = f.check((f.el.value || '').trim());
+      f.err.textContent = msg;
+      if (msg) f.el.setAttribute('aria-invalid', 'true');
+      else f.el.removeAttribute('aria-invalid');
+      return !msg;
+    }
+
+    Object.keys(fields).forEach(function (key) {
+      var f = fields[key];
+      f.el.addEventListener('blur', function () { if (f.el.value || f.el.hasAttribute('aria-invalid')) validate(key); });
+      f.el.addEventListener('input', function () { if (f.el.hasAttribute('aria-invalid')) validate(key); });
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = (form.elements.name.value || '').trim();
-      var email = (form.elements.email.value || '').trim();
-      var message = (form.elements.message.value || '').trim();
-
-      if (!name || !email || !message) {
-        setNote('Please fill in your name, email and a short message.', true);
+      var firstBad = null;
+      Object.keys(fields).forEach(function (key) {
+        if (!validate(key) && !firstBad) firstBad = fields[key].el;
+      });
+      if (firstBad) {
+        setNote('Fix the highlighted field' + (document.querySelectorAll('[aria-invalid="true"]').length > 1 ? 's' : '') + ' and send again.', 'error');
+        firstBad.focus();
         return;
       }
 
+      var name = form.elements.name.value.trim();
+      var email = form.elements.email.value.trim();
+      var message = form.elements.message.value.trim();
       var subject = 'Portfolio enquiry from ' + name;
       var body = message + '\n\n— ' + name + '\n' + email;
       var href = 'mailto:' + TO +
@@ -149,13 +196,13 @@
         '&body=' + encodeURIComponent(body);
 
       window.location.href = href;
-      setNote('Opening your email app… if nothing happens, write to ' + TO, false);
+      setNote('Opening your email app… if nothing happens, write to ' + TO, 'ok');
     });
 
-    function setNote(msg, isError) {
+    function setNote(msg, kind) {
       if (!note) return;
       note.textContent = msg;
-      note.style.color = isError ? '#8A1C00' : '#2E3A10';
+      note.className = 'form-note' + (kind ? ' is-' + kind : '');
     }
   }
 
@@ -163,6 +210,7 @@
      Boot
      ------------------------------------------------------- */
   function init() {
+    buildFilters();
     renderSkills();
     initScrollSpy();
     initBackToTop();
