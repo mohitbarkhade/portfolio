@@ -171,7 +171,8 @@ a{color:inherit}
   padding-block:18px;overflow:hidden;
 }
 .band__in{
-  display:flex;gap:40px;align-items:center;flex-wrap:wrap;
+  /* gap tightens as the band narrows so items don't orphan on wrap */
+  display:flex;gap:10px clamp(14px,2.6vw,40px);align-items:center;flex-wrap:wrap;
   font-family:var(--f-mono);font-size:13px;color:var(--on-ink-mute);
   justify-content:center;
 }
@@ -196,7 +197,8 @@ a{color:inherit}
 /* ---------- manifesto ---------- */
 .manifesto{
   font-family:var(--f-display);font-weight:700;
-  font-size:clamp(1.6rem,4.2vw,3.1rem);line-height:1.12;
+  /* wraps to 3 lines, so it gets more room than the manual-break headings */
+  font-size:clamp(1.6rem,4.2vw,3.1rem);line-height:1.2;
   letter-spacing:-.03em;max-width:22ch;text-wrap:balance;
 }
 .manifesto em{font-style:normal;color:var(--lime)}
@@ -229,7 +231,8 @@ a{color:inherit}
 }
 .work__main h3{
   font-family:var(--f-display);font-weight:800;letter-spacing:-.03em;
-  font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.05;
+  /* 1.12 keeps the editorial tightness but gives wrapping titles room */
+  font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.12;
 }
 .work__main p{
   margin-top:14px;color:var(--ink-soft);max-width:46ch;
@@ -384,6 +387,7 @@ a{color:inherit}
           QA automation engineer. I break things on purpose so
           <b>customers never have to.</b> Backend APIs, databases,
           and the pipelines that check them before anyone ships.
+
         </p>
         <div class="links">
           <a class="tlink" href="#work">
@@ -434,7 +438,7 @@ a{color:inherit}
       <div class="manifesto__notes">
         <div class="note">
           <span class="tag">// no magic</span>
-          <p>If I can't explain why a test failed in one sentence, the test is wrong — not the person reading it.</p>
+          <p>If I can't explain why a test failed in one sentence, the test is wrong, not the person reading it.</p>
         </div>
         <div class="note">
           <span class="tag">// assert the data</span>
@@ -442,7 +446,7 @@ a{color:inherit}
         </div>
         <div class="note">
           <span class="tag">// build the tooling</span>
-          <p>When the manual work repeats, I stop doing it and build the thing that does it — site tools included.</p>
+          <p>When the manual work repeats, I stop doing it and build the thing that does it, site tools included.</p>
         </div>
       </div>
     </div>
@@ -453,7 +457,7 @@ a{color:inherit}
     <div class="wrap">
       <div class="sec__head">
         <h2 class="display">Selected<br>work</h2>
-        <p>Things I've built and shipped — automation suites, internal tools, and the sites I put together end to end.</p>
+        <p>Things I've built and shipped: automation suites, internal tools, and the sites I put together end to end.</p>
       </div>
 
       <ol class="work">
@@ -461,7 +465,7 @@ a{color:inherit}
           <span class="work__num">01</span>
           <div class="work__main">
             <h3>Backend API automation suite</h3>
-            <p>Automated test coverage for the services behind warehouse sortation — parcel journeys, bin and chute states, rejection paths. Every run asserts the API response <em>and</em> the database row behind it, so a green suite means the data is actually right.</p>
+            <p>Automated test coverage for the services behind warehouse sortation: parcel journeys, bin and chute states, rejection paths. Every run asserts the API response <em>and</em> the database row behind it, so a green suite means the data is actually right.</p>
           </div>
           <div class="work__side">
             <span class="work__year">2026 — ongoing</span>
@@ -510,7 +514,7 @@ a{color:inherit}
           <span class="work__num">04</span>
           <div class="work__main">
             <h3>This site</h3>
-            <p>Designed and built with AI in the loop — I direct the design, review every decision, and keep what earns its place. Static, dependency-free, and fast enough to load before you finish reading this line.</p>
+            <p>Designed and built with AI in the loop. I direct the design, review every decision, and keep what earns its place. Static, dependency-free, and fast enough to load before you finish reading this line.</p>
           </div>
           <div class="work__side">
             <span class="work__year">2026</span>
@@ -530,7 +534,7 @@ a{color:inherit}
     <div class="wrap">
       <div class="sec__head">
         <h2 class="display">The stack</h2>
-        <p>Marked honestly — what I own day to day, what I've done hands-on with guidance, and what I'm learning right now.</p>
+        <p>Marked honestly: what I own day to day, what I've done hands-on with guidance, and what I'm learning right now.</p>
       </div>
 
       <div class="stack">
@@ -581,7 +585,7 @@ a{color:inherit}
     <div class="wrap">
       <div class="sec__head">
         <h2 class="display">Where<br>I've been</h2>
-        <p>Four years in test — from enterprise QA automation into robotics, backend systems and the infrastructure underneath them.</p>
+        <p>Four years in test, from enterprise QA automation into robotics, backend systems and the infrastructure underneath them.</p>
       </div>
 
       <div class="roles">
@@ -594,7 +598,7 @@ a{color:inherit}
             <span class="role__now">current</span>
             <h3>QA Automation Test Engineer</h3>
             <ul>
-              <li>Own API test automation for the sortation services — building and maintaining coverage across customer integrations</li>
+              <li>Own API test automation for the sortation services, building and maintaining coverage across customer integrations</li>
               <li>Validate every release tag end to end, then raise, reproduce and close defects with the developers</li>
               <li>Assert service output against the database directly rather than trusting the response alone</li>
               <li>Set up and troubleshoot Docker-based site servers, Ansible installs, Linux, Postgres and queues</li>
@@ -626,7 +630,7 @@ a{color:inherit}
             <span class="role__org">HCLTech</span>
           </div>
           <div>
-            <h3>Intern — Backend operations</h3>
+            <h3>Intern · Backend operations</h3>
             <ul>
               <li>Backend operations and data processing on AS400</li>
               <li>SQL for data validation, extraction and reporting</li>
@@ -650,7 +654,7 @@ a{color:inherit}
         <li class="step">
           <div>
             <h3>Read the change, not the ticket</h3>
-            <p>I start from the validation note and talk the logic through with whoever wrote it — including the edge cases nobody listed.</p>
+            <p>I start from the validation note and talk the logic through with whoever wrote it, including the edge cases nobody listed.</p>
           </div>
         </li>
         <li class="step">
@@ -662,7 +666,7 @@ a{color:inherit}
         <li class="step">
           <div>
             <h3>Run it, then check the data</h3>
-            <p>The suite runs, the rest goes manual, and every result gets confirmed against the database — not just the response body.</p>
+            <p>The suite runs, the rest goes manual, and every result gets confirmed against the database, not just the response body.</p>
           </div>
         </li>
         <li class="step">
@@ -674,7 +678,7 @@ a{color:inherit}
         <li class="step">
           <div>
             <h3>Write it down</h3>
-            <p>Procedures, catalogs and reports — with a check at every stage, so the next person doesn't need me in the room.</p>
+            <p>Procedures, catalogs and reports, each with a check at every stage, so the next person doesn't need me in the room.</p>
           </div>
         </li>
       </ol>

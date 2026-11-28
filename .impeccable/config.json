@@ -20,6 +20,33 @@
         ],
         "createdAt": "2026-11-07T16:35:50.052Z",
         "reason": "Claude: static scan can't read css/styles.css; .learning has clamp(24px,4vw,32px) padding and .marquee is an intentional full-bleed band; live-page detect reports no cramped-padding (not user confirmed)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design-preview.html"
+        ],
+        "createdAt": "2026-11-28T11:26:12.400Z",
+        "reason": "Claude verified in live browser: every flagged element has real padding (work__item 34px, step 26px, panel .row 13px, stack li 9-14px). Detector does not resolve padding-block / clamp() values."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "design-preview.html"
+        ],
+        "createdAt": "2026-11-28T11:26:22.922Z",
+        "reason": "user asked to match a beige-ground reference site (montgomery-6ca9de.webflow.io) and said their original paper #F2F1EC version was better; colour predates this session (commit 6b1fdbe). User did not confirm the hex token itself."
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "design-preview.html"
+        ],
+        "createdAt": "2026-11-28T11:27:13.022Z",
+        "reason": "Claude verified in live browser: the only sub-1.3 multi-line text is display headings at 49-91px (.display, 0.92) where every line break is a manual <br>. Correct editorial typography at that size; the rule targets body-text readability. Body copy is 1.6, wrapping pull-quote raised to 1.2. Not user confirmed."
       }
     ]
   }
