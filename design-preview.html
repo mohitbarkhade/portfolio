@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohit Barkhade — Design Preview</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================
+   DESIGN PREVIEW — Mohit Barkhade
+   Reference mood: montgomery-6ca9de.webflow.io
+   Palette: paper #F2F1EC · ink #0E0F0C · lime #C8F169
+   Type: Syne (display) · Manrope (body) · JetBrains Mono (labels)
+   =========================================================== */
+
+:root{
+  --paper:#F2F1EC;
+  --paper-2:#E8E7E0;
+  --ink:#0E0F0C;
+  --ink-soft:#43463E;        /* body on paper, 9.4:1 */
+  --ink-mute:#5A5E54;        /* meta: 5.9:1 on paper, 5.4:1 on paper-2 */
+  --lime:#C8F169;
+  --lime-deep:#4A5A1A;       /* lime-family TEXT on paper, 6.9:1 */
+  --line:#D6D4CB;
+  --line-dark:#2C2F27;
+  --on-ink:#F2F1EC;
+  --on-ink-mute:#A4A89C;     /* meta on ink, 7.6:1 */
+
+  --f-display:Syne, system-ui, sans-serif;
+  --f-body:Manrope, system-ui, sans-serif;
+  --f-mono:'JetBrains Mono', ui-monospace, monospace;
+
+  --gut:clamp(20px,5vw,64px);
+  --sec:clamp(80px,12vw,160px);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--f-body);font-size:17px;line-height:1.6;
+  overflow-x:clip;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+::selection{background:var(--lime);color:var(--ink)}
+
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:2px}
+.on-ink :focus-visible{outline-color:var(--lime)}
+
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--gut)}
+
+/* mono micro-label — the signature move from the reference */
+.tag{
+  font-family:var(--f-mono);font-size:13px;font-weight:500;
+  letter-spacing:.02em;color:var(--ink-mute);
+  display:block;
+}
+.tag--lime{color:var(--lime-deep)}
+.on-ink .tag{color:var(--on-ink-mute)}
+
+.display{
+  font-family:var(--f-display);font-weight:800;
+  line-height:.92;letter-spacing:-.04em;text-wrap:balance;
+}
+
+/* ---------- skip + nav ---------- */
+.skip{
+  position:absolute;left:16px;top:-80px;z-index:200;
+  background:var(--ink);color:var(--paper);padding:12px 20px;
+  border-radius:999px;font-weight:700;text-decoration:none;
+  transition:top .2s var(--ease);
+}
+.skip:focus{top:12px}
+
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(242,241,236,.86);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav__in{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding-block:14px;
+}
+.brand{
+  font-family:var(--f-display);font-weight:800;font-size:20px;
+  letter-spacing:-.03em;text-decoration:none;
+}
+.brand i{font-style:normal;color:var(--lime-deep)}
+.nav__links{display:flex;gap:clamp(14px,2.4vw,34px);align-items:center}
+.nav__links a{
+  font-family:var(--f-mono);font-size:13px;text-decoration:none;
+  color:var(--ink-soft);padding:14px 0;position:relative;
+}
+.nav__links a::after{
+  content:"";position:absolute;left:0;bottom:8px;height:2px;width:0;
+  background:var(--ink);transition:width .25s var(--ease);
+}
+.nav__links a:hover::after,.nav__links a:focus-visible::after{width:100%}
+@media(max-width:720px){ .nav__links a:not(.nav__cta){display:none} }
+.nav__cta{
+  background:var(--ink);color:var(--paper)!important;
+  padding:11px 20px!important;border-radius:999px;font-weight:500;
+}
+.nav__cta::after{display:none}
+.nav__cta:hover{background:var(--lime);color:var(--ink)!important}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(56px,9vw,112px) var(--sec)}
+.hero__tag{margin-bottom:28px}
+.hero h1{
+  /* capped so the longest line ("Barkhade.") never exceeds the gutter */
+  font-size:clamp(2.5rem,11vw,8.5rem);
+  margin-bottom:clamp(28px,4vw,44px);
+}
+.hero h1 em{font-style:normal;color:var(--lime-deep)}
+
+.hero__grid{
+  display:grid;gap:clamp(32px,5vw,72px);
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  align-items:end;
+}
+@media(max-width:880px){ .hero__grid{grid-template-columns:1fr} }
+
+.hero__lede{
+  font-size:clamp(19px,2.1vw,25px);line-height:1.45;
+  color:var(--ink-soft);max-width:30ch;
+}
+.hero__lede b{color:var(--ink);font-weight:600}
+
+/* lime stat panel replaces the reference's portrait block */
+.panel{
+  background:var(--lime);border:1px solid var(--ink);
+  border-radius:4px;padding:clamp(24px,3.4vw,36px);
+}
+.panel dl{display:grid;gap:0;margin:0}
+.panel .row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+  padding-block:13px;border-bottom:1px solid rgba(14,15,12,.22);
+}
+.panel .row:last-child{border-bottom:0;padding-bottom:0}
+.panel .row:first-child{padding-top:0}
+.panel dt{font-family:var(--f-mono);font-size:12px;color:#3E4A18}
+.panel dd{
+  margin:0;font-family:var(--f-display);font-weight:700;
+  font-size:clamp(17px,1.9vw,21px);letter-spacing:-.02em;text-align:right;
+}
+
+.links{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px}
+.tlink{
+  font-family:var(--f-display);font-weight:700;font-size:clamp(17px,1.9vw,20px);
+  letter-spacing:-.02em;text-decoration:none;
+  padding-bottom:4px;border-bottom:2px solid var(--ink);
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;
+  transition:color .2s var(--ease),border-color .2s var(--ease),gap .2s var(--ease);
+}
+.tlink svg{flex:none}
+.tlink:hover{color:var(--lime-deep);border-color:var(--lime-deep);gap:16px}
+
+/* ---------- ticker (replaces reference's motion band) ---------- */
+.band{
+  background:var(--ink);color:var(--on-ink);
+  border-block:1px solid var(--ink);
+  padding-block:18px;overflow:hidden;
+}
+.band__in{
+  display:flex;gap:40px;align-items:center;flex-wrap:wrap;
+  font-family:var(--f-mono);font-size:13px;color:var(--on-ink-mute);
+  justify-content:center;
+}
+.band__in b{color:var(--lime);font-weight:500}
+
+/* ---------- section scaffold ---------- */
+.sec{padding-block:var(--sec)}
+.sec--ink{background:var(--ink);color:var(--on-ink)}
+.sec__head{
+  display:grid;gap:clamp(16px,3vw,56px);
+  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+  align-items:start;margin-bottom:clamp(44px,6vw,80px);
+}
+@media(max-width:880px){ .sec__head{grid-template-columns:1fr} }
+.sec__head h2{font-size:clamp(2.4rem,6.5vw,5rem)}
+.sec__head p{
+  font-size:clamp(17px,1.7vw,20px);line-height:1.6;
+  color:var(--ink-soft);max-width:48ch;
+}
+.sec--ink .sec__head p{color:var(--on-ink-mute)}
+
+/* ---------- manifesto ---------- */
+.manifesto{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(1.6rem,4.2vw,3.1rem);line-height:1.12;
+  letter-spacing:-.03em;max-width:22ch;text-wrap:balance;
+}
+.manifesto em{font-style:normal;color:var(--lime)}
+.manifesto__notes{
+  display:grid;gap:28px;align-content:start;
+  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  margin-top:clamp(44px,6vw,72px);
+  border-top:1px solid var(--line-dark);padding-top:36px;
+}
+.note p{color:var(--on-ink-mute);font-size:15.5px;line-height:1.65;margin-top:8px}
+
+/* ---------- work: numbered cards ---------- */
+.work{border-top:1px solid var(--line)}
+.work__item{
+  display:grid;gap:clamp(12px,3vw,48px);
+  grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);
+  align-items:start;
+  padding-block:clamp(32px,4.5vw,52px);
+  border-bottom:1px solid var(--line);
+  transition:background .3s var(--ease);
+}
+.work__item:hover{background:var(--paper-2)}
+@media(max-width:880px){
+  .work__item{grid-template-columns:auto minmax(0,1fr)}
+  .work__side{grid-column:2}
+}
+.work__num{
+  font-family:var(--f-mono);font-size:13px;color:var(--ink-mute);
+  padding-top:8px;min-width:34px;
+}
+.work__main h3{
+  font-family:var(--f-display);font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(1.6rem,3.6vw,2.6rem);line-height:1.05;
+}
+.work__main p{
+  margin-top:14px;color:var(--ink-soft);max-width:46ch;
+  font-size:16.5px;line-height:1.65;
+}
+.work__side{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.work__year{
+  font-family:var(--f-mono);font-size:13px;color:var(--ink-mute);
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-family:var(--f-mono);font-size:12px;
+  border:1px solid var(--ink);border-radius:999px;
+  padding:6px 12px;white-space:nowrap;
+}
+.chip--fill{background:var(--lime);border-color:var(--lime)}
+
+/* ---------- stack ---------- */
+.stack{display:grid;gap:clamp(28px,4vw,56px);
+  grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));}
+.stack__col{border-top:2px solid var(--ink);padding-top:22px}
+.stack__col h3{
+  font-family:var(--f-display);font-weight:700;letter-spacing:-.02em;
+  font-size:21px;margin-bottom:16px;
+}
+.stack__col li{
+  display:flex;align-items:baseline;gap:12px;
+  padding-block:9px;border-bottom:1px solid var(--line);
+  font-size:16px;
+}
+.stack__col li:last-child{border-bottom:0}
+.stack__col li span{
+  font-family:var(--f-mono);font-size:12px;color:var(--ink-mute);
+  margin-left:auto;white-space:nowrap;
+}
+
+/* ---------- experience ---------- */
+.roles{display:grid;gap:0;border-top:1px solid var(--line-dark)}
+.role{
+  display:grid;gap:clamp(8px,3vw,48px);
+  grid-template-columns:minmax(0,220px) minmax(0,1fr);
+  padding-block:clamp(28px,4vw,44px);
+  border-bottom:1px solid var(--line-dark);
+}
+@media(max-width:760px){ .role{grid-template-columns:1fr} }
+.role__when{display:flex;flex-direction:column;gap:6px}
+.role__dates{
+  font-family:var(--f-display);font-weight:700;font-size:19px;
+  letter-spacing:-.02em;color:var(--lime);
+}
+.role__org{font-family:var(--f-mono);font-size:13px;color:var(--on-ink-mute)}
+.role h3{
+  font-family:var(--f-display);font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin-bottom:14px;
+}
+.role ul{display:grid;gap:9px;max-width:62ch}
+.role li{
+  position:relative;padding-left:20px;
+  color:var(--on-ink-mute);font-size:16px;line-height:1.6;
+}
+.role li::before{
+  content:"";position:absolute;left:0;top:10px;
+  width:7px;height:2px;background:var(--lime);
+}
+.role__now{
+  display:inline-block;margin-bottom:10px;
+  font-family:var(--f-mono);font-size:11px;
+  background:var(--lime);color:var(--ink);
+  padding:4px 10px;border-radius:999px;
+}
+
+/* ---------- process ---------- */
+.steps{counter-reset:s;display:grid;gap:0;border-top:1px solid var(--line)}
+.step{
+  counter-increment:s;
+  display:grid;gap:clamp(12px,3vw,40px);
+  grid-template-columns:auto minmax(0,1fr);
+  padding-block:clamp(26px,3.5vw,40px);
+  border-bottom:1px solid var(--line);
+}
+.step::before{
+  content:counter(s,decimal-leading-zero);
+  font-family:var(--f-mono);font-size:13px;color:var(--ink-mute);
+  padding-top:6px;
+}
+.step h3{
+  font-family:var(--f-display);font-weight:700;letter-spacing:-.02em;
+  font-size:clamp(1.25rem,2.6vw,1.75rem);
+}
+.step p{margin-top:10px;color:var(--ink-soft);max-width:60ch;line-height:1.65}
+
+/* ---------- contact ---------- */
+.contact{background:var(--lime);color:var(--ink);padding-block:var(--sec)}
+.contact h2{font-size:clamp(3rem,12vw,9rem);margin-block:22px 40px}
+/* display:inline so the rule hugs each line of text instead of
+   stretching the full container when the address wraps */
+.contact__mail{
+  font-family:var(--f-display);font-weight:800;letter-spacing:-.03em;
+  font-size:clamp(1rem,3vw,1.9rem);line-height:1.4;
+  text-decoration:none;border-bottom:3px solid var(--ink);
+  display:inline;padding-bottom:3px;overflow-wrap:anywhere;
+  transition:opacity .2s var(--ease);
+}
+.contact__mail:hover{opacity:.62}
+.contact__row{
+  display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:48px;
+  padding-top:28px;border-top:2px solid var(--ink);
+  font-family:var(--f-mono);font-size:13px;
+}
+.contact__row a{text-decoration:none;border-bottom:1px solid var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.contact__row a:hover{opacity:.62}
+
+/* ---------- motion ---------- */
+@media(prefers-reduced-motion:no-preference){
+  .rise{animation:rise .8s var(--ease) backwards;animation-delay:calc(var(--i,0)*80ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <nav class="wrap nav__in" aria-label="Primary">
+    <a href="#top" class="brand">mohit<i>.</i>b</a>
+    <div class="nav__links">
+      <a href="#stack">Stack</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#process">Process</a>
+      <a href="#contact" class="nav__cta">Write me</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="wrap hero" id="top">
+    <span class="tag tag--lime rise" style="--i:0">// the engineer you want on release day</span>
+
+    <h1 class="display rise" style="--i:1">Mohit<br>Barkhade<em>.</em></h1>
+
+    <div class="hero__grid">
+      <div class="rise" style="--i:2">
+        <p class="hero__lede">
+          QA automation engineer. I break things on purpose so
+          <b>customers never have to.</b> Backend APIs, databases,
+          and the pipelines that check them before anyone ships.
+        </p>
+        <div class="links">
+          <a class="tlink" href="#work">
+            See the work
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="tlink" href="assets/Mohit-Barkhade-Resume.pdf" download>
+            Download CV
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="panel rise" style="--i:3">
+        <span class="tag" style="color:#3E4A18;margin-bottom:16px">// currently</span>
+        <dl>
+          <div class="row"><dt>role</dt><dd>QA Automation Test Engineer</dd></div>
+          <div class="row"><dt>since</dt><dd>10 March 2026</dd></div>
+          <div class="row"><dt>depth</dt><dd>4+ years in test</dd></div>
+          <div class="row"><dt>focus</dt><dd>API &amp; DB assertions</dd></div>
+          <div class="row"><dt>next</dt><dd>CI/CD &amp; Docker</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BAND ============ -->
+  <div class="band">
+    <div class="wrap band__in">
+      <span>API automation</span><b>/</b>
+      <span>DB assertions</span><b>/</b>
+      <span>Release validation</span><b>/</b>
+      <span>Docker</span><b>/</b>
+      <span>Linux</span><b>/</b>
+      <span>AI-assisted builds</span>
+    </div>
+  </div>
+
+  <!-- ============ MANIFESTO ============ -->
+  <section class="sec sec--ink on-ink">
+    <div class="wrap">
+      <span class="tag" style="margin-bottom:28px">// manifesto</span>
+      <p class="manifesto">
+        A green test run means nothing if it never checked
+        <em>the thing that actually breaks.</em>
+      </p>
+
+      <div class="manifesto__notes">
+        <div class="note">
+          <span class="tag">// no magic</span>
+          <p>If I can't explain why a test failed in one sentence, the test is wrong — not the person reading it.</p>
+        </div>
+        <div class="note">
+          <span class="tag">// assert the data</span>
+          <p>A 200 response isn't a pass. I check the row in the database, the queue message, and the state after.</p>
+        </div>
+        <div class="note">
+          <span class="tag">// build the tooling</span>
+          <p>When the manual work repeats, I stop doing it and build the thing that does it — site tools included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="display">Selected<br>work</h2>
+        <p>Things I've built and shipped — automation suites, internal tools, and the sites I put together end to end.</p>
+      </div>
+
+      <ol class="work">
+        <li class="work__item">
+          <span class="work__num">01</span>
+          <div class="work__main">
+            <h3>Backend API automation suite</h3>
+            <p>Automated test coverage for the services behind warehouse sortation — parcel journeys, bin and chute states, rejection paths. Every run asserts the API response <em>and</em> the database row behind it, so a green suite means the data is actually right.</p>
+          </div>
+          <div class="work__side">
+            <span class="work__year">2026 — ongoing</span>
+            <ul class="chips">
+              <li class="chip chip--fill">JavaScript</li>
+              <li class="chip">REST APIs</li>
+              <li class="chip">PostgreSQL</li>
+              <li class="chip">Postman</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="work__item">
+          <span class="work__num">02</span>
+          <div class="work__main">
+            <h3>Slot allocation portal</h3>
+            <p>An internal tool where anyone can request a resource and the manager approves it against live availability. Replaced a shared spreadsheet and a chat thread. I built it; it now runs containerised for the whole team.</p>
+          </div>
+          <div class="work__side">
+            <span class="work__year">2026</span>
+            <ul class="chips">
+              <li class="chip chip--fill">Full build</li>
+              <li class="chip">Approval flow</li>
+              <li class="chip">Roles</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="work__item">
+          <span class="work__num">03</span>
+          <div class="work__main">
+            <h3>Site automation &amp; deployment support</h3>
+            <p>Server setup, hardware configuration and Ansible-driven installs across customer sites. Wrote the step-by-step procedures the team now follows, each one with a check at every stage so nothing gets skipped under pressure.</p>
+          </div>
+          <div class="work__side">
+            <span class="work__year">2026</span>
+            <ul class="chips">
+              <li class="chip chip--fill">Docker</li>
+              <li class="chip">Ansible</li>
+              <li class="chip">Ubuntu</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="work__item">
+          <span class="work__num">04</span>
+          <div class="work__main">
+            <h3>This site</h3>
+            <p>Designed and built with AI in the loop — I direct the design, review every decision, and keep what earns its place. Static, dependency-free, and fast enough to load before you finish reading this line.</p>
+          </div>
+          <div class="work__side">
+            <span class="work__year">2026</span>
+            <ul class="chips">
+              <li class="chip chip--fill">HTML</li>
+              <li class="chip">CSS</li>
+              <li class="chip">JS</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section class="sec" id="stack" style="background:var(--paper-2)">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="display">The stack</h2>
+        <p>Marked honestly — what I own day to day, what I've done hands-on with guidance, and what I'm learning right now.</p>
+      </div>
+
+      <div class="stack">
+        <div class="stack__col">
+          <h3>Testing</h3>
+          <ul>
+            <li>API test automation <span>own</span></li>
+            <li>Release validation <span>own</span></li>
+            <li>Negative-path design <span>own</span></li>
+            <li>Test data design <span>own</span></li>
+            <li>DB assertions <span>own</span></li>
+            <li>Selenium <span>own</span></li>
+            <li>Playwright <span>learning</span></li>
+          </ul>
+        </div>
+
+        <div class="stack__col">
+          <h3>Code &amp; data</h3>
+          <ul>
+            <li>JavaScript <span>own</span></li>
+            <li>Java <span>own</span></li>
+            <li>SQL / PostgreSQL <span>own</span></li>
+            <li>Bash <span>own</span></li>
+            <li>HTML / CSS <span>own</span></li>
+            <li>REST &amp; JSON <span>own</span></li>
+            <li>MQTT / RabbitMQ <span>guided</span></li>
+          </ul>
+        </div>
+
+        <div class="stack__col">
+          <h3>Infrastructure</h3>
+          <ul>
+            <li>Ubuntu / SSH <span>own</span></li>
+            <li>Docker Compose <span>own</span></li>
+            <li>Git / GitLab <span>guided</span></li>
+            <li>Ansible installs <span>guided</span></li>
+            <li>Networking / VPN <span>guided</span></li>
+            <li>Writing a Dockerfile <span>learning</span></li>
+            <li>CI/CD pipelines <span>learning</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="sec sec--ink on-ink" id="experience">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="display">Where<br>I've been</h2>
+        <p>Four years in test — from enterprise QA automation into robotics, backend systems and the infrastructure underneath them.</p>
+      </div>
+
+      <div class="roles">
+        <article class="role">
+          <div class="role__when">
+            <span class="role__dates">Mar 2026 — now</span>
+            <span class="role__org">Unbox Robotics</span>
+          </div>
+          <div>
+            <span class="role__now">current</span>
+            <h3>QA Automation Test Engineer</h3>
+            <ul>
+              <li>Own API test automation for the sortation services — building and maintaining coverage across customer integrations</li>
+              <li>Validate every release tag end to end, then raise, reproduce and close defects with the developers</li>
+              <li>Assert service output against the database directly rather than trusting the response alone</li>
+              <li>Set up and troubleshoot Docker-based site servers, Ansible installs, Linux, Postgres and queues</li>
+              <li>Build internal tooling and write the procedures the team follows on site</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role__when">
+            <span class="role__dates">Dec 2022 — Mar 2026</span>
+            <span class="role__org">HCLTech</span>
+          </div>
+          <div>
+            <h3>QA Automation Engineer</h3>
+            <ul>
+              <li>Built UI automation with Java, Selenium WebDriver, TestNG and Cucumber</li>
+              <li>Implemented BDD and data-driven frameworks to widen regression coverage</li>
+              <li>Functional, system, regression, performance and cross-browser testing</li>
+              <li>API testing with Postman; backend validation with SQL</li>
+              <li>Wired suites into Jenkins pipelines; tracked work in JIRA and ServiceNow</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role__when">
+            <span class="role__dates">Jun — Dec 2022</span>
+            <span class="role__org">HCLTech</span>
+          </div>
+          <div>
+            <h3>Intern — Backend operations</h3>
+            <ul>
+              <li>Backend operations and data processing on AS400</li>
+              <li>SQL for data validation, extraction and reporting</li>
+              <li>Incident and change management in ServiceNow on 24/7 rotation</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 class="display">How I<br>work</h2>
+        <p>The same loop on every release, whether it's a new customer integration or a one-line fix.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div>
+            <h3>Read the change, not the ticket</h3>
+            <p>I start from the validation note and talk the logic through with whoever wrote it — including the edge cases nobody listed.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div>
+            <h3>Write the cases before the code runs</h3>
+            <p>Coverage gets designed up front and reviewed. Anything automation already covers doesn't get retested by hand.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div>
+            <h3>Run it, then check the data</h3>
+            <p>The suite runs, the rest goes manual, and every result gets confirmed against the database — not just the response body.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div>
+            <h3>Separate config from defect</h3>
+            <p>Failures get reviewed with the developer before anything is raised, so bug reports stay worth reading.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div>
+            <h3>Write it down</h3>
+            <p>Procedures, catalogs and reports — with a check at every stage, so the next person doesn't need me in the room.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="tag" style="color:#3E4A18">// let's talk</span>
+      <h2 class="display">Write<br>me.</h2>
+      <!-- wbr gives the address a sensible break point on narrow screens -->
+      <a class="contact__mail" href="mailto:mohitbarkhade143@gmail.com">mohitbarkhade143<wbr>@gmail.com</a>
+
+      <div class="contact__row">
+        <a href="tel:+917498849579">+91 74988 49579</a>
+        <a href="assets/Mohit-Barkhade-Resume.pdf" download>Download CV (PDF)</a>
+        <span style="margin-left:auto">Nagpur, Maharashtra · India</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
