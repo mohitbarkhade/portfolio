@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-07T16:35:11.269Z",
+        "reason": "Claude: static scan assumes #fff body bg because bg lives in linked css/styles.css; live-page detect at localhost shows no contrast findings and screenshots confirm light-on-ink (not user confirmed)"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-07T16:35:50.052Z",
+        "reason": "Claude: static scan can't read css/styles.css; .learning has clamp(24px,4vw,32px) padding and .marquee is an intentional full-bleed band; live-page detect reports no cramped-padding (not user confirmed)"
+      }
+    ]
+  }
+}
