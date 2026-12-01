@@ -6,6 +6,18 @@ secrets.*
 *.pem
 *.key
 
+# Confidential / internal career notes — never publish
+assets/*.md
+assets/Mohit Barkhade Skills Profile*.pdf
+
+# Local agent tooling & unrelated scratch/workspace folders
+.agents/
+.claude/
+.kilo/
+.impeccable/
+skills-lock.json
+trader/
+
 # Dependencies (in case tooling is added later)
 node_modules/
 

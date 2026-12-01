@@ -1,835 +1,700 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mohit Barkhade — QA Automation Engineer. 4+ years building test automation systems. HCLTech → Unbox Robotics.">
-    <title>Mohit Barkhade — QA Automation Engineer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1e40af;
-            --accent: #d97706;
-            --accent-light: #f97316;
-            --secondary: #0891b2;
-            --bg-dark: #0f172a;
-            --bg-light: #1e293b;
-            --text-primary: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --text-muted: #94a3b8;
-            --border: rgba(37, 99, 235, 0.2);
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-dark);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a {
-            color: var(--primary);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        a:hover {
-            color: var(--accent);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        button, .btn {
-            padding: 12px 28px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: 'IBM Plex Sans', sans-serif;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(37, 99, 235, 0.1);
-        }
-
-        /* ===== HEADER ===== */
-        header {
-            position: sticky;
-            top: 0;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-            z-index: 100;
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 16px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .logo span {
-            color: var(--primary);
-        }
-
-        nav {
-            display: flex;
-            gap: 32px;
-            align-items: center;
-        }
-
-        nav a {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        .nav-cta {
-            background: var(--primary);
-            color: white;
-            padding: 10px 24px;
-            border-radius: 20px;
-            font-weight: 600;
-        }
-
-        .nav-cta:hover {
-            background: var(--primary-dark);
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                display: none;
-            }
-        }
-
-        /* ===== HERO ===== */
-        .hero {
-            padding: 120px 20px 80px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -40%;
-            right: -20%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            font-weight: 700;
-            margin-bottom: 24px;
-            line-height: 1.1;
-        }
-
-        .hero h1 .highlight {
-            color: var(--accent);
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 32px;
-            line-height: 1.6;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .metrics {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-            margin-top: 60px;
-        }
-
-        .metric-card {
-            background: rgba(37, 99, 235, 0.08);
-            border: 1px solid var(--border);
-            padding: 20px;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .metric-card:hover {
-            border-color: var(--primary);
-            background: rgba(37, 99, 235, 0.15);
-        }
-
-        .metric-number {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .metric-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 8px;
-        }
-
-        /* ===== SECTION ===== */
-        section {
-            padding: 80px 20px;
-        }
-
-        .section-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 60px;
-            text-align: center;
-        }
-
-        /* ===== EXPERIENCE ===== */
-        .experience {
-            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
-        }
-
-        .timeline {
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .timeline-item {
-            margin-bottom: 40px;
-            padding-left: 40px;
-            position: relative;
-            animation: slideInLeft 0.6s ease-out forwards;
-            opacity: 0;
-        }
-
-        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
-        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
-        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 16px;
-            height: 16px;
-            background: var(--primary);
-            border: 3px solid var(--bg-dark);
-            border-radius: 50%;
-        }
-
-        .timeline-item.current::before {
-            width: 24px;
-            height: 24px;
-            top: -4px;
-            left: -4px;
-            background: var(--accent);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-
-        .timeline-item h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.5rem;
-            margin-bottom: 8px;
-        }
-
-        .timeline-item .company {
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .timeline-item .period {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 12px;
-        }
-
-        .timeline-item p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-bottom: 12px;
-        }
-
-        .timeline-item .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            display: inline-block;
-            background: rgba(37, 99, 235, 0.15);
-            color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            border: 1px solid rgba(37, 99, 235, 0.3);
-        }
-
-        /* ===== PROJECTS ===== */
-        .projects {
-            background: var(--bg-dark);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: var(--bg-light);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            animation: fadeInUp 0.6s ease-out forwards;
-            opacity: 0;
-        }
-
-        .project-card:nth-child(1) { animation-delay: 0.1s; }
-        .project-card:nth-child(2) { animation-delay: 0.2s; }
-        .project-card:nth-child(3) { animation-delay: 0.3s; }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .project-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .project-visual {
-            height: 200px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
-
-        .project-card:nth-child(2) .project-visual {
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-        }
-
-        .project-card:nth-child(3) .project-visual {
-            background: linear-gradient(135deg, var(--secondary) 0%, #06b6d4 100%);
-        }
-
-        .project-content {
-            padding: 28px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.3rem;
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 20px;
-            flex: 1;
-        }
-
-        .project-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: auto;
-        }
-
-        .stack-item {
-            background: rgba(37, 99, 235, 0.1);
-            color: var(--primary);
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        /* ===== SKILLS ===== */
-        .skills {
-            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
-        }
-
-        .skills-container {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .skill-category {
-            margin-bottom: 40px;
-            padding: 24px;
-            background: rgba(37, 99, 235, 0.08);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .skill-category:hover {
-            border-color: var(--primary);
-            background: rgba(37, 99, 235, 0.15);
-        }
-
-        .skill-category h3 {
-            font-family: 'Outfit', sans-serif;
-            color: var(--primary);
-            font-size: 1.1rem;
-            margin-bottom: 16px;
-            font-weight: 600;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .skill-badge {
-            background: rgba(217, 119, 6, 0.1);
-            color: var(--accent);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            border: 1px solid rgba(217, 119, 6, 0.3);
-            transition: all 0.3s ease;
-        }
-
-        .skill-badge:hover {
-            background: rgba(217, 119, 6, 0.2);
-            border-color: rgba(217, 119, 6, 0.6);
-            transform: translateY(-2px);
-        }
-
-        /* ===== CONTACT ===== */
-        .contact {
-            background: var(--bg-dark);
-            text-align: center;
-        }
-
-        .contact-text {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            justify-content: center;
-        }
-
-        .contact-link {
-            background: var(--bg-light);
-            border: 1px solid var(--border);
-            padding: 16px 24px;
-            border-radius: 8px;
-            color: var(--text-primary);
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .contact-link:hover {
-            border-color: var(--primary);
-            background: rgba(37, 99, 235, 0.1);
-            transform: translateY(-2px);
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
-            background: var(--bg-light);
-            border-top: 1px solid var(--border);
-            padding: 32px 20px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 768px) {
-            .hero {
-                padding: 80px 20px 60px;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .metrics {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-            }
-
-            .hero-actions .btn-primary,
-            .hero-actions .btn-secondary {
-                width: 100%;
-            }
-
-            section {
-                padding: 60px 20px;
-            }
-
-            .section-title {
-                font-size: 2rem;
-                margin-bottom: 40px;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            nav {
-                gap: 16px;
-            }
-
-            nav a {
-                font-size: 0.85rem;
-            }
-        }
-
-        /* ===== UTILITY ===== */
-        .text-center {
-            text-align: center;
-        }
-
-        .mt-20 {
-            margin-top: 20px;
-        }
-
-        .gap-20 {
-            gap: 20px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mohit Barkhade — QA Automation Test Engineer</title>
+  <meta name="description" content="QA Automation Test Engineer specializing in Node.js API, Selenium & Playwright UI, and SQL validation.">
+  <meta name="author" content="Mohit Barkhade">
+  <meta name="theme-color" content="#F2F1EC">
+  <link rel="canonical" href="https://mohitbarkhade.pages.dev/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohit Barkhade | QA Automation Test Engineer">
+  <meta property="og:description" content="API automation, database validation, Selenium & Playwright E2E testing, and release quality.">
+  <meta property="og:url" content="https://mohitbarkhade.pages.dev/">
+  <meta property="og:image" content="https://mohitbarkhade.pages.dev/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mohit Barkhade | QA Automation Test Engineer">
+  <meta name="twitter:description" content="API automation, database validation, Selenium & Playwright E2E testing, and release quality.">
+  <meta name="twitter:image" content="https://mohitbarkhade.pages.dev/assets/og-preview.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261202c">
 </head>
 <body>
-    <!-- HEADER -->
-    <header>
-        <div class="header-content">
-            <div class="logo">mohit<span>.</span></div>
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#contact" class="nav-cta">Get in touch</a>
-            </nav>
-        </div>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- HERO -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>I build systems that <span class="highlight">never fail</span></h1>
-            <p>QA Automation Engineer with 4+ years building reliable test systems. Currently at Unbox Robotics, automating backend systems and validating APIs that power warehouse automation.</p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">View my work</a>
-                <a href="#contact" class="btn btn-secondary">Get in touch</a>
-            </div>
-            <div class="metrics">
-                <div class="metric-card">
-                    <div class="metric-number">10k+</div>
-                    <div class="metric-label">Test Cases</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-number">85%</div>
-                    <div class="metric-label">Automation Coverage</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-number">4+</div>
-                    <div class="metric-label">Years Experience</div>
-                </div>
-            </div>
+  <!-- TOP MARQUEE STRIP -->
+  <div class="top-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>API Automation</span><span class="marquee-sep">&#10035;</span>
+      <span>Database Validation</span><span class="marquee-sep">&#10035;</span>
+      <span>Release Quality</span><span class="marquee-sep">&#10035;</span>
+      <span>Selenium &amp; Playwright</span><span class="marquee-sep">&#10035;</span>
+      <span>Docker &amp; Linux</span><span class="marquee-sep">&#10035;</span>
+      <span>Spec-First QA</span><span class="marquee-sep">&#10035;</span>
+      <span>API Automation</span><span class="marquee-sep">&#10035;</span>
+      <span>Database Validation</span><span class="marquee-sep">&#10035;</span>
+      <span>Release Quality</span><span class="marquee-sep">&#10035;</span>
+      <span>Selenium &amp; Playwright</span><span class="marquee-sep">&#10035;</span>
+      <span>Docker &amp; Linux</span><span class="marquee-sep">&#10035;</span>
+      <span>Spec-First QA</span><span class="marquee-sep">&#10035;</span>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <nav class="nav-in" aria-label="Primary navigation">
+      <a href="#top" class="brand">Mohit.B<sup>&reg;</sup></a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#process">Process</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="assets/Mohit-Barkhade-Resume.pdf" download="Mohit-Barkhade-Resume.pdf" class="pill-btn pill-btn--outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download CV</span>
+        </a>
+        <a href="#contact" class="pill-btn pill-btn--lime">
+          <span>Say hello</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero">
+      <div class="wrap">
+        <div class="hero-meta">
+          <span class="hero-meta-live">
+            <span class="live-dot" aria-hidden="true"></span>
+            MOHIT.DEV &mdash; QA AUTOMATION &amp; QUALITY ENGINEERING
+          </span>
+          <span>PUNE / NAGPUR, IN &middot; IST</span>
         </div>
+
+        <div class="hero-grid">
+          <div>
+            <div class="hero-title-wrap">
+              <h1 class="hero-display">
+                Mohit<br>
+                Barkhade<em>.</em>
+                <span class="hero-badge-orbit" aria-hidden="true">QA</span>
+              </h1>
+            </div>
+
+            <p class="hero-lede">
+              QA Automation Test Engineer. I find edge-case bugs early so
+              <strong>customers never have to.</strong> Backend APIs, web apps,
+              databases, and release pipelines verified before code ships.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#work" class="pill-btn pill-btn--lime">
+                <span>See the work</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a href="assets/Mohit-Barkhade-Resume.pdf" download="Mohit-Barkhade-Resume.pdf" class="pill-btn pill-btn--outline">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download CV (PDF)</span>
+              </a>
+              <a href="#contact" class="pill-btn pill-btn--dark">Write me</a>
+            </div>
+          </div>
+
+          <!-- Floating Acid-Lime Status Panel -->
+          <div class="hero-panel-wrap">
+            <aside class="lime-panel" aria-label="Current status summary">
+              <div class="panel-head">
+                <span>// currently</span>
+                <span class="panel-pill">PASS &middot; SPEC-FIRST</span>
+              </div>
+              <dl class="panel-dl">
+                <div class="panel-row">
+                  <dt>role</dt>
+                  <dd>QA Automation Test Engineer</dd>
+                </div>
+                <div class="panel-row">
+                  <dt>company</dt>
+                  <dd>Unbox Robotics</dd>
+                </div>
+                <div class="panel-row">
+                  <dt>previous</dt>
+                  <dd>QA Engineer, HCLTech</dd>
+                </div>
+                <div class="panel-row">
+                  <dt>focus</dt>
+                  <dd>API, UI &amp; DB Testing</dd>
+                </div>
+                <div class="panel-row">
+                  <dt>growing</dt>
+                  <dd>CI/CD &amp; Docker</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="experience" id="experience">
-        <div class="container">
-            <h2 class="section-title">My Journey</h2>
-            <div class="timeline">
-                <!-- HCLTech -->
-                <div class="timeline-item">
-                    <h3>QA Automation Engineer</h3>
-                    <div class="company">HCLTech</div>
-                    <div class="period">Dec 2022 → Mar 5, 2026</div>
-                    <p>Built automated testing frameworks with Java, Selenium, and TestNG. Tested complex web applications, designed test strategies, and reduced production bugs by 40%.</p>
-                    <div class="tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">Selenium</span>
-                        <span class="tag">APIs</span>
-                        <span class="tag">Test Automation</span>
-                    </div>
-                </div>
+    <!-- ============ MANIFESTO ============ -->
+    <section class="sec sec--ink on-ink">
+      <div class="wrap">
+        <span class="tag tag--lime">// manifesto</span>
 
-                <!-- UNBOX -->
-                <div class="timeline-item current">
-                    <h3>QA Automation Test Engineer</h3>
-                    <div class="company">Unbox Robotics</div>
-                    <div class="period">Mar 10, 2026 → Present</div>
-                    <p>Testing backend systems and automating complex workflows for warehouse automation. Focus on API testing, database validation, and building reusable test automation suites serving multiple teams.</p>
-                    <div class="tags">
-                        <span class="tag">Backend Testing</span>
-                        <span class="tag">API Automation</span>
-                        <span class="tag">Database Validation</span>
-                        <span class="tag">Web Development</span>
-                    </div>
-                </div>
-            </div>
+        <div class="manifesto-lines">
+          <div class="manifesto-line reveal">
+            <span>I test</span>
+            <span class="hl-block">APIs.</span>
+          </div>
+          <div class="manifesto-line reveal">
+            <span>I check</span>
+            <span class="hl-block hl-block--mint">the data.</span>
+          </div>
+          <div class="manifesto-line reveal">
+            <span>I automate</span>
+            <span class="hl-block hl-block--gold">releases.</span>
+          </div>
         </div>
+
+        <p class="manifesto-copy reveal">
+          A green test run means nothing if it misses what breaks in production.
+          I verify API contracts, database records, and system behavior end to end &mdash; and build internal tools when manual workflows slow teams down.
+        </p>
+
+        <div class="notes-grid">
+          <article class="note-card reveal is-floating" style="--float-delay: 0s;">
+            <div class="note-surface">
+              <span class="tag tag--lime">// requirements-driven</span>
+              <h3>Spec-first assertions</h3>
+              <p>Expected outcomes come straight from specs and API contracts, never adjusted to force a failing build green.</p>
+            </div>
+          </article>
+
+          <article class="note-card reveal is-floating" style="--float-delay: 0.7s;">
+            <div class="note-surface">
+              <span class="tag tag--lime">// verify the data</span>
+              <h3>Full-stack checks</h3>
+              <p>An HTTP 200 isn&rsquo;t enough. I confirm the database row, queue event, and downstream state after every action.</p>
+            </div>
+          </article>
+
+          <article class="note-card reveal is-floating" style="--float-delay: 1.4s;">
+            <div class="note-surface">
+              <span class="tag tag--lime">// reliable runs</span>
+              <h3>Isolated test suites</h3>
+              <p>Environment preflight checks and test-state cleanup keep automated runs dependable across shared test stacks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="projects" id="projects">
-        <div class="container">
-            <h2 class="section-title">What I've Built</h2>
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-visual">💻</div>
-                    <div class="project-content">
-                        <h3>Portfolio Website</h3>
-                        <p>Modern, responsive portfolio built from scratch. Designed for recruiters and professional networks. Features smooth animations and fast loading.</p>
-                        <div class="project-stack">
-                            <span class="stack-item">HTML</span>
-                            <span class="stack-item">CSS</span>
-                            <span class="stack-item">JavaScript</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-visual">🎯</div>
-                    <div class="project-content">
-                        <h3>Slot Allocation Portal</h3>
-                        <p>Internal tool for resource management and allocation. Automates approval workflows and provides real-time visibility. Saves the team 10+ hours weekly.</p>
-                        <div class="project-stack">
-                            <span class="stack-item">Web App</span>
-                            <span class="stack-item">Real-time Updates</span>
-                            <span class="stack-item">User Roles</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-visual">🧪</div>
-                    <div class="project-content">
-                        <h3>Backend Test Automation</h3>
-                        <p>Comprehensive test automation suite for backend systems. Tests APIs, databases, and complex workflows. Runs automatically before every release.</p>
-                        <div class="project-stack">
-                            <span class="stack-item">API Testing</span>
-                            <span class="stack-item">DB Validation</span>
-                            <span class="stack-item">CI/CD</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- ============ (01) WHAT I WORK WITH + ANIMATED TC-01..TC-08 LIST ============ -->
+    <section id="stack" class="sec">
+      <div class="wrap">
+        <div class="sec-top">
+          <div class="sec-title-group">
+            <span class="sec-num tabular">(01)</span>
+            <h2 class="sec-heading">What I work with</h2>
+          </div>
+          <p class="sec-sub">Clearly grouped by hands-on ownership: what I build and maintain daily versus systems I test against and support.</p>
         </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter capabilities by area">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            All <span id="tc-visible-count" class="tabular" style="margin-left:4px;">8 / 8 passed</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="qa" aria-pressed="false">Testing &amp; QA</button>
+          <button type="button" class="filter-btn" data-filter="code" aria-pressed="false">Code &amp; Data</button>
+          <button type="button" class="filter-btn" data-filter="infra" aria-pressed="false">Infra &amp; Ops</button>
+          <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems QA</button>
+        </div>
+
+        <ol class="tc-list">
+          <li class="tc-row reveal" data-category="qa">
+            <div class="tc-row-inner">
+              <span class="tc-id tabular">TC-01</span>
+              <div>
+                <div class="tc-title">API &amp; Contract Automation</div>
+                <p class="tc-desc">Automated REST and webhook test suites, auth token flows, schema checks, and negative error handling.</p>
+              </div>
+              <div class="tc-right">
+                <span class="chip chip--lime">Node.js</span>
+                <span class="chip">Mocha / Chai</span>
+                <span class="chip">Zod</span>
+                <span class="chip">Postman</span>
+                <span class="chip chip--own">own</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tc-row reveal" data-category="qa">
+            <div class="tc-row-inner">
+              <span class="tc-id tabular">TC-02</span>
+              <div>
+                <div class="tc-title">Web UI &amp; E2E Automation</div>
+                <p class="tc-desc">Maintainable browser frameworks with BDD and data-driven tests wired into CI, plus Playwright E2E suites.</p>
+              </div>
+              <div class="tc-right">
+                <span class="chip chip--lime">Selenium</span>
+                <span class="chip">Java / TestNG</span>
+                <span class="chip">Cucumber</span>
+                <span class="chip">Playwright</span>
+                <span class="chip chip--own">own</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tc-row reveal" data-category="qa systems">
+            <div class="tc-row-inner">
+              <span class="tc-id tabular">TC-03</span>
+              <div>
+                <div class="tc-title">Release QA &amp; Root Cause Analysis</div>
+                <p class="tc-desc">End-to-end release sign-off, edge-case coverage, and isolating configuration mistakes from real code defects.</p>
+              </div>
+              <div class="tc-right">
+                <span class="chip">JIRA</span>
+                <span class="chip">ServiceNow</span>
+                <span class="chip">Test Reports</span>
+                <span class="chip chip--own">own</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tc-row reveal" data-category="code">
+            <div class="tc-row-inner">
+              <span class="tc-id tabular">TC-04</span>
+              <div>
+                <div class="tc-title">Test Scripting &amp; Internal Web Apps</div>
+                <p class="tc-desc">Building test frameworks, Express backends, role-based internal tools, and CLI automation helpers.</p>
+              </div>
+              <div class="tc-right">
+                <span class="chip chip--lime">JavaScript</span>
+                <span class="chip">Java</span>
+                <span class="chip">Express</span>
+                <span class="chip">Bash</span>
+                <span class="chip chip--own">own</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tc-row reveal" data-category="code qa">
+            <div class="tc-row-inner">
+              <span class="tc-id tabular">TC-05</span>
+              <div>
+                <div class="tc-title">SQL &amp; Database Validation</div>
+                <p class="tc-desc">Direct PostgreSQL and enterprise SQL queries validating backend state, reporting accuracy, and data integrity.</p>
+              </div>
+              <div class="tc-right">
+                <span class="chip chip--lime">PostgreSQL</span>
+                <span class="chip">SQL</span>
+                <span class="chip">DBeaver</span>
+                <span class="chip">AS400</span>
+                <span class="chip chip--own">own</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tc-row reveal" data-category="infra code">
+            <div class="tc-row-inner">
+              <span class="tc-id tabular">TC-06</span>
+              <div>
+                <div class="tc-title">Queue, Cache &amp; Event Testing</div>
+                <p class="tc-desc">Testing asynchronous workflows using Redis, RabbitMQ, and MQTT to verify event delivery and cover edge cases.</p>
+              </div>
+              <div class="tc-right">
+                <span class="chip">Redis</span>
+                <span class="chip">RabbitMQ</span>
+                <span class="chip">MQTT</span>
+                <span class="chip chip--guided">testing</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tc-row reveal" data-category="infra">
+            <div class="tc-row-inner">
+              <span class="tc-id tabular">TC-07</span>
+              <div>
+                <div class="tc-title">Linux, Containers &amp; CI Support</div>
+                <p class="tc-desc">Ubuntu server troubleshooting over SSH, Docker Compose and Podman setups, Ansible checks, and Jenkins execution.</p>
+              </div>
+              <div class="tc-right">
+                <span class="chip">Ubuntu</span>
+                <span class="chip">Docker</span>
+                <span class="chip">Podman</span>
+                <span class="chip">Git / Jenkins</span>
+                <span class="chip chip--guided">guided</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="tc-row reveal" data-category="systems">
+            <div class="tc-row-inner">
+              <span class="tc-id tabular">TC-08</span>
+              <div>
+                <div class="tc-title">Distributed &amp; Hardware-Integrated QA</div>
+                <p class="tc-desc">End-to-end testing across automated fulfillment workflows, physical scanners, controllers, and backend services.</p>
+              </div>
+              <div class="tc-right">
+                <span class="chip">REST APIs</span>
+                <span class="chip">Webhooks</span>
+                <span class="chip">Hardware QA</span>
+                <span class="chip chip--own">own</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="skills" id="skills">
-        <div class="skills-container">
-            <h2 class="section-title">Technical Skills</h2>
-
-            <div class="skill-category">
-                <h3>Testing & QA</h3>
-                <div class="skill-list">
-                    <span class="skill-badge">API Testing</span>
-                    <span class="skill-badge">Test Automation</span>
-                    <span class="skill-badge">Database Testing</span>
-                    <span class="skill-badge">Regression Testing</span>
-                    <span class="skill-badge">Integration Testing</span>
-                    <span class="skill-badge">Test Planning</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>Languages & Tools</h3>
-                <div class="skill-list">
-                    <span class="skill-badge">Java</span>
-                    <span class="skill-badge">JavaScript</span>
-                    <span class="skill-badge">SQL</span>
-                    <span class="skill-badge">Selenium</span>
-                    <span class="skill-badge">Postman</span>
-                    <span class="skill-badge">Git</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>Infrastructure & DevOps</h3>
-                <div class="skill-list">
-                    <span class="skill-badge">Docker</span>
-                    <span class="skill-badge">CI/CD Pipelines</span>
-                    <span class="skill-badge">Linux</span>
-                    <span class="skill-badge">Database Systems</span>
-                    <span class="skill-badge">API Architecture</span>
-                    <span class="skill-badge">Test Environment</span>
-                </div>
-            </div>
+    <!-- ============ (02) SELECTED WORK — FLOATING CARDS ============ -->
+    <section id="work" class="sec sec--warm">
+      <div class="wrap">
+        <div class="sec-top">
+          <div class="sec-title-group">
+            <span class="sec-num tabular">(02)</span>
+            <h2 class="sec-heading">Selected work</h2>
+          </div>
+          <p class="sec-sub">Automation suites, environment reliability tooling, and internal web applications verified across real stacks.</p>
         </div>
+
+        <div class="work-grid">
+          <article class="work-card reveal is-floating" style="--float-delay: 0s;">
+            <div class="work-surface work-surface--lime">
+              <div>
+                <div class="work-head">
+                  <span class="work-num tabular">2026 &mdash; ONGOING</span>
+                  <span class="qa-status"><span class="qa-status-dot" aria-hidden="true"></span>PASS &middot; SPEC-FIRST</span>
+                </div>
+                <h3 style="margin-top:16px;">Multi-Service API &amp; E2E Test Suite</h3>
+                <p>End-to-end Node.js API and contract test framework for distributed backend services, structured with environment-specific overrides.</p>
+                <ul class="work-points">
+                  <li>Built reusable API test helpers and schema contracts covering positive, negative, and exception-handling flows.</li>
+                  <li>Paired API assertions with direct PostgreSQL queries so passing builds reflect true backend data state.</li>
+                </ul>
+              </div>
+              <div class="work-foot">
+                <span class="chip">Node.js</span>
+                <span class="chip">Mocha / Chai</span>
+                <span class="chip">Zod</span>
+                <span class="chip">PostgreSQL</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal is-floating" style="--float-delay: 0.6s;">
+            <div class="work-surface work-surface--mint">
+              <div>
+                <div class="work-head">
+                  <span class="work-num tabular">2026</span>
+                  <span class="qa-status"><span class="qa-status-dot" aria-hidden="true"></span>VERIFIED &middot; API + E2E</span>
+                </div>
+                <h3 style="margin-top:16px;">Resource Booking &amp; Approval Portal</h3>
+                <p>Full-stack internal web portal for requesting, approving, and tracking shared hardware and servers from requirements to Docker deployment.</p>
+                <ul class="work-points">
+                  <li>Built role-based approval flows, JWT/bcrypt authentication hardening, and an automated allocation expiry scheduler.</li>
+                  <li>Verified login, sign-up, password reset, and approval workflows with automated API tests and Playwright browser suites.</li>
+                </ul>
+              </div>
+              <div class="work-foot">
+                <span class="chip">Express</span>
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">Three.js</span>
+                <span class="chip">Playwright</span>
+                <span class="chip">Docker</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal is-floating" style="--float-delay: 1.2s;">
+            <div class="work-surface">
+              <div>
+                <div class="work-head">
+                  <span class="work-num tabular">2026</span>
+                  <span class="qa-status"><span class="qa-status-dot" aria-hidden="true"></span>PASS &middot; PREFLIGHT</span>
+                </div>
+                <h3 style="margin-top:16px;">Suite Preflight &amp; State Isolation</h3>
+                <p>Prevented flaky test failures caused by unhealthy services, parallel test runs, and leftover state between scenarios.</p>
+                <ul class="work-points">
+                  <li>Added startup dependency checks verifying PostgreSQL, Redis, and RabbitMQ availability before tests execute.</li>
+                  <li>Covered Redis run-lock, state reset, and cache-cleanup test cases across shared testing environments.</li>
+                </ul>
+              </div>
+              <div class="work-foot">
+                <span class="chip">Node.js</span>
+                <span class="chip">Redis</span>
+                <span class="chip">RabbitMQ</span>
+                <span class="chip">PostgreSQL</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card reveal is-floating" style="--float-delay: 0.9s;">
+            <div class="work-surface work-surface--ink">
+              <div>
+                <div class="work-head">
+                  <span class="work-num tabular">2026</span>
+                  <span class="qa-status"><span class="qa-status-dot" aria-hidden="true"></span>PASS &middot; HEADLESS</span>
+                </div>
+                <h3 style="margin-top:16px;">Interactive 3D Operations Simulator</h3>
+                <p>Browser-based 3D simulation built with AI pair-programming to model autonomous unit routing, pathfinding, and task execution.</p>
+                <ul class="work-points">
+                  <li>Implemented A* pathfinding, heading-gated station docking, and interactive task flows in the browser.</li>
+                  <li>Verified free exploration and task completion modes using automated headless browser checks.</li>
+                </ul>
+              </div>
+              <div class="work-foot">
+                <span class="chip">React</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip">Vite</span>
+                <span class="chip">react-three-fiber</span>
+                <span class="chip">Rapier</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">Let's Work Together</h2>
-            <p class="contact-text">Looking to build reliable testing systems or automate your quality assurance? Let's talk.</p>
-            <div class="contact-links">
-                <a href="mailto:mohitbarkhade143@gmail.com" class="contact-link">✉️ Email</a>
-                <a href="tel:+917498849579" class="contact-link">📱 Phone</a>
-                <a href="#" class="contact-link">💼 LinkedIn</a>
-            </div>
+    <!-- ============ (03) EXPERIENCE & EDUCATION ============ -->
+    <section id="experience" class="sec sec--ink on-ink">
+      <div class="wrap">
+        <div class="sec-top">
+          <div class="sec-title-group">
+            <span class="sec-num tabular">(03)</span>
+            <h2 class="sec-heading">Where I&rsquo;ve been</h2>
+          </div>
+          <p class="sec-sub">Progressing from enterprise backend operations and web UI automation into distributed API and systems quality engineering.</p>
         </div>
+
+        <div class="exp-grid">
+          <article class="exp-card reveal">
+            <div class="exp-surface">
+              <div class="exp-top">
+                <div class="exp-badge-row">
+                  <a href="https://www.unboxrobotics.com/" target="_blank" rel="noopener noreferrer" class="exp-logo" title="Visit Unbox Robotics" aria-label="Visit Unbox Robotics website">
+                    <img src="assets/logos/unbox-favicon.png" alt="Unbox Robotics" width="36" height="36">
+                  </a>
+                  <div>
+                    <h3 class="exp-role">QA Automation Test Engineer</h3>
+                    <div class="exp-org">Unbox Robotics &middot; Pune, Maharashtra</div>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <span class="qa-status" style="background:rgba(200,241,105,.14);border-color:var(--lime);color:var(--lime);"><span class="qa-status-dot" style="background:var(--lime);" aria-hidden="true"></span>ACTIVE</span>
+                  <span class="exp-dates tabular">Mar 2026 &ndash; Present</span>
+                </div>
+              </div>
+              <ul class="exp-list">
+                <li>Expanded the Node.js API and end-to-end automation suite with environment-specific overrides across multiple backend deployment profiles.</li>
+                <li>Tested asynchronous and event-driven workflows using Redis, RabbitMQ, and MQTT message traffic alongside Mocha/Zod contract specs and PostgreSQL assertions.</li>
+                <li>Built and delivered an internal Resource Allocation Portal (Express, PostgreSQL, Three.js) verified with automated API tests and Playwright browser suites.</li>
+                <li>Supported Ubuntu Linux, Docker Compose, Podman, and Ansible environment troubleshooting while writing repeatable setup and validation guides.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-surface">
+              <div class="exp-top">
+                <div class="exp-badge-row">
+                  <a href="https://www.hcltech.com/" target="_blank" rel="noopener noreferrer" class="exp-logo" title="Visit HCLTech" aria-label="Visit HCLTech website">
+                    <img src="assets/logos/hcltech-favicon.svg" alt="HCLTech" width="36" height="36">
+                  </a>
+                  <div>
+                    <h3 class="exp-role">QA Engineer</h3>
+                    <div class="exp-org">HCLTech &middot; Madurai, Tamil Nadu</div>
+                  </div>
+                </div>
+                <span class="exp-dates tabular">Dec 2022 &ndash; Mar 2026</span>
+              </div>
+              <ul class="exp-list">
+                <li>Built and maintained automated web UI test scripts using Java, Selenium WebDriver, TestNG, and Cucumber with BDD and Data-Driven Testing (DDT) frameworks.</li>
+                <li>Executed functional, system, regression, performance, and cross-browser testing on enterprise web applications alongside Postman API checks and SQL backend validation.</li>
+                <li>Integrated web regression suites into Jenkins CI/CD pipelines and GitHub while tracking test plans, execution reports, and defects in JIRA and ServiceNow.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-surface">
+              <div class="exp-top">
+                <div class="exp-badge-row">
+                  <a href="https://www.hcltech.com/" target="_blank" rel="noopener noreferrer" class="exp-logo" title="Visit HCLTech" aria-label="Visit HCLTech website">
+                    <img src="assets/logos/hcltech-favicon.svg" alt="HCLTech" width="36" height="36">
+                  </a>
+                  <div>
+                    <h3 class="exp-role">Intern</h3>
+                    <div class="exp-org">HCLTech &middot; Nagpur, Maharashtra</div>
+                  </div>
+                </div>
+                <span class="exp-dates tabular">Jun 2022 &ndash; Dec 2022</span>
+              </div>
+              <ul class="exp-list">
+                <li>Supported AS400 backend operations and enterprise data processing across rotational support shifts.</li>
+                <li>Executed SQL queries for data extraction, validation, and integrity checks alongside ServiceNow incident and change workflows.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="edu-row">
+          <div class="edu-card reveal">
+            <div class="edu-year tabular">2023 &ndash; 2026</div>
+            <div class="edu-deg">Bachelor of Computer Applications (BCA)</div>
+            <div class="edu-inst">Amity University &middot; Noida, Uttar Pradesh</div>
+          </div>
+          <div class="edu-card reveal">
+            <div class="edu-year tabular">2021</div>
+            <div class="edu-deg">Higher Secondary (State Board)</div>
+            <div class="edu-inst">Aspire International College &middot; Nagpur, Maharashtra</div>
+          </div>
+          <div class="edu-card reveal">
+            <div class="edu-year tabular">2019</div>
+            <div class="edu-deg">Secondary (CBSE Board)</div>
+            <div class="edu-inst">St. Claret School &middot; Nagpur, Maharashtra</div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2026 Mohit Barkhade. Built with HTML, CSS, and JavaScript.</p>
-    </footer>
+    <!-- ============ (04) PROCESS — GENERAL QA ENGINEERING WORKFLOW ============ -->
+    <section id="process" class="sec">
+      <div class="wrap">
+        <div class="sec-top">
+          <div class="sec-title-group">
+            <span class="sec-num tabular">(04)</span>
+            <h2 class="sec-heading">How the work goes</h2>
+          </div>
+          <p class="sec-sub">A simple, repeatable quality engineering process across any web app, API, or release cycle.</p>
+        </div>
 
-    <script>
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
+        <ol class="process-grid">
+          <li class="process-step reveal">
+            <div class="step-circle tabular">01</div>
+            <h3>Review specs</h3>
+            <p>Align on requirements, acceptance criteria, and failure edge cases with engineers before test execution begins.</p>
+          </li>
+          <li class="process-step reveal">
+            <div class="step-circle tabular">02</div>
+            <h3>Automate core flows</h3>
+            <p>Build isolated API and UI checks for happy paths, boundary inputs, and negative error cases with clean test data.</p>
+          </li>
+          <li class="process-step reveal">
+            <div class="step-circle tabular">03</div>
+            <h3>Verify full state</h3>
+            <p>Confirm database records, async queues, and downstream side effects rather than relying on status codes alone.</p>
+          </li>
+          <li class="process-step reveal">
+            <div class="step-circle tabular">04</div>
+            <h3>Report &amp; share</h3>
+            <p>Separate environment config issues from real defects, log clear repro steps, and document repeatable team guides.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
 
-        // Simple active nav link highlighting
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+  <!-- ============ CONTACT & FOOTER ============ -->
+  <footer id="contact" class="contact-footer on-ink">
+    <div class="wrap">
+      <div class="contact-top">
+        <div>
+          <span class="tag tag--lime">// got a role? an automation challenge? questions?</span>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mohitbarkhade143@gmail.com" target="_blank" rel="noopener noreferrer" class="write-me-link">
+            <span>Write me</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <p class="contact-sub">
+            Open to QA Automation, SDET, and Systems Validation opportunities. Clicking email opens Gmail directly in your browser.
+          </p>
+        </div>
 
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (window.pageYOffset >= sectionTop - 60) {
-                    current = section.getAttribute('id');
-                }
-            });
+        <div class="contact-cards">
+          <div class="contact-card reveal">
+            <div class="contact-surface">
+              <div>
+                <div class="c-label">Gmail (Opens in browser)</div>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mohitbarkhade143@gmail.com" target="_blank" rel="noopener noreferrer" class="c-val">mohitbarkhade143@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="mohitbarkhade143@gmail.com">Copy</button>
+            </div>
+          </div>
 
-            navLinks.forEach(link => {
-                link.style.color = '';
-                if (link.getAttribute('href') === '#' + current) {
-                    link.style.color = 'var(--primary)';
-                }
-            });
-        });
-    </script>
+          <div class="contact-card reveal">
+            <div class="contact-surface">
+              <div>
+                <div class="c-label">Phone / WhatsApp</div>
+                <a href="tel:+917498849579" class="c-val tabular">+91 74988 49579</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="+91 74988 49579">Copy</button>
+            </div>
+          </div>
+
+          <div class="contact-card reveal">
+            <div class="contact-surface">
+              <div>
+                <div class="c-label">Updated Resume / CV</div>
+                <a href="assets/Mohit-Barkhade-Resume.pdf" download="Mohit-Barkhade-Resume.pdf" class="c-val">Mohit-Barkhade-Resume.pdf</a>
+              </div>
+              <a href="assets/Mohit-Barkhade-Resume.pdf" download="Mohit-Barkhade-Resume.pdf" class="pill-btn pill-btn--lime" style="min-height:36px;padding:0 14px;font-size:11.5px;">Download CV</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-form reveal">
+        <span class="tag tag--lime">// quick message &rarr; opens Gmail compose in your browser</span>
+        <form id="contact-form" data-to="mohitbarkhade143@gmail.com" novalidate>
+          <div class="quick-form-grid">
+            <div class="field">
+              <label for="msg-name">Your name</label>
+              <input id="msg-name" name="name" type="text" autocomplete="name" placeholder="Hiring Manager / Recruiter" required>
+            </div>
+            <div class="field">
+              <label for="msg-email">Your email</label>
+              <input id="msg-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            </div>
+            <div class="field is-full">
+              <label for="msg-body">Message</label>
+              <textarea id="msg-body" name="message" rows="3" placeholder="Tell me about the role, QA suite, or automation goal..." required></textarea>
+            </div>
+          </div>
+          <div class="form-foot">
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            <button type="submit" class="pill-btn pill-btn--lime">Open in Gmail</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="footer-strip">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mohitbarkhade143@gmail.com" target="_blank" rel="noopener noreferrer">MOHITBARKHADE143@GMAIL.COM</a>
+        <a href="tel:+917498849579">+91 74988 49579</a>
+        <a href="v1/">ARCHIVE (V1)</a>
+        <span>PUNE / NAGPUR, INDIA &middot; IST</span>
+        <span>&copy; 2026 MOHIT BARKHADE&reg;</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261202" defer></script>
 </body>
 </html>
