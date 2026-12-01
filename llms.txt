@@ -1,0 +1,9 @@
+# Mohit Barkhade — QA Automation Test Engineer
+
+> Portfolio of Mohit Barkhade, QA Automation Test Engineer focused on API automation, web UI testing (Selenium & Playwright), and database validation.
+
+## Pages
+- [Portfolio Home](https://mohitbarkhade.pages.dev/): Overview, technical stack, selected QA automation projects, work experience, education, and contact.
+- [Contact Page](https://mohitbarkhade.pages.dev/contact.html): Direct Gmail compose, phone, quick message form, and resume download.
+- [Previous Portfolio Archive (v1)](https://mohitbarkhade.pages.dev/v1/): Archived version of the earlier portfolio design.
+- [Resume PDF](https://mohitbarkhade.pages.dev/assets/Mohit-Barkhade-Resume.pdf): One-page ATS-formatted resume for Mohit Barkhade.
