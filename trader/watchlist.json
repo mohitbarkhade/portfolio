@@ -1,0 +1,79 @@
+{
+  "created_by": "trader-scanner",
+  "created_at": "2026-11-02T16:31:23Z",
+  "mode": "daily",
+  "as_of": "2026-10-30 close",
+  "universe": 200,
+  "scanned": 26,
+  "failed": 0,
+  "source": "yahoo",
+  "filters": {
+    "min_price": 5.0,
+    "min_volume": 1000000
+  },
+  "note": "A scan is a list of charts that match a rule, not a list of stocks to buy.",
+  "hits": [
+    {
+      "symbol": "ABBV",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 294.89,
+      "close_date": "2026-10-30",
+      "rsi": 73.1,
+      "volume": 2672565
+    },
+    {
+      "symbol": "ABT",
+      "setups": [
+        "breakout_20d"
+      ],
+      "price": 106.2,
+      "close_date": "2026-10-30",
+      "rsi": 59.5,
+      "volume": 2259698
+    },
+    {
+      "symbol": "ACI",
+      "setups": [
+        "reclaim_ma20"
+      ],
+      "price": 13.08,
+      "close_date": "2026-10-30",
+      "rsi": 53.6,
+      "volume": 1567615
+    },
+    {
+      "symbol": "AFYA",
+      "setups": [
+        "oversold",
+        "oversold_bounce"
+      ],
+      "price": 10.45,
+      "close_date": "2026-10-30",
+      "rsi": 28.7,
+      "volume": 1306717
+    },
+    {
+      "symbol": "ADAM",
+      "setups": [
+        "oversold"
+      ],
+      "price": 6.54,
+      "close_date": "2026-10-30",
+      "rsi": 23.8,
+      "volume": 1561565
+    },
+    {
+      "symbol": "ACCO",
+      "setups": [
+        "breakout_20d",
+        "reclaim_ma20"
+      ],
+      "price": 5.5,
+      "close_date": "2026-10-30",
+      "rsi": 77.7,
+      "volume": 1342306
+    }
+  ]
+}

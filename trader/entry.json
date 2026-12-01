@@ -1,0 +1,22 @@
+{
+  "created_by": "trader-entry",
+  "symbol": "ACI",
+  "setup": "orb",
+  "side": "buy",
+  "date": "2026-11-02",
+  "status": "triggered",
+  "time": "9:55 AM",
+  "bar_start": "09:50",
+  "bar_index": 4,
+  "price": 13.42,
+  "level": 13.3,
+  "interval": "5m",
+  "opening_range": {
+    "high": 13.3,
+    "low": 13.03,
+    "minutes": 15
+  },
+  "source": "yahoo",
+  "checked_at": "2026-11-02T16:38:42Z",
+  "reason": "the 9:50 bar closed above the range high"
+}
